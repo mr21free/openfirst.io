@@ -61,7 +61,7 @@ try {
   await page.evaluate(() => [...document.querySelectorAll('.head-actions button')].find((b) => b.textContent.trim() === '+ New')?.click());
   await page.waitForFunction(() => !!document.querySelector('[role="dialog"] .frm input'), { timeout: 6000 });
 
-  await page.click('[role="dialog"] .frm input', { clickCount: 3 });
+  await page.click('[role="dialog"] .frm input', { count: 3 });
   await page.type('[role="dialog"] .frm input', NAME);
   await page.keyboard.press('Escape');
   await page.waitForFunction((n) => document.body.innerText.includes(n), { timeout: 6000 }, NAME);

@@ -47,7 +47,7 @@ try {
   await page.waitForFunction(() => document.querySelector('main .vh')?.textContent.trim() === 'People', { timeout: 6000 });
   await page.evaluate(() => [...document.querySelectorAll('main .section-head button')].find((b) => b.textContent.trim() === '+ New')?.click());
   await page.waitForFunction(() => !!document.querySelector('[role="dialog"] .frm input'), { timeout: 6000 });
-  await page.click('[role="dialog"] .frm input', { clickCount: 3 });
+  await page.click('[role="dialog"] .frm input', { count: 3 });
   await page.type('[role="dialog"] .frm input', 'ZZ Test Heir');
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => document.body.innerText.includes('ZZ Test Heir'), { timeout: 6000 });
@@ -73,7 +73,7 @@ try {
   // A second edit should mark the fallback file behind, with a manual update button.
   await page.evaluate(() => [...document.querySelectorAll('main .section-head button')].find((b) => b.textContent.trim() === '+ New')?.click());
   await page.waitForFunction(() => !!document.querySelector('[role="dialog"] .frm input'), { timeout: 6000 });
-  await page.click('[role="dialog"] .frm input', { clickCount: 3 });
+  await page.click('[role="dialog"] .frm input', { count: 3 });
   await page.type('[role="dialog"] .frm input', 'ZZ Second Heir');
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => document.body.innerText.includes('ZZ Second Heir'), { timeout: 6000 });

@@ -8,6 +8,10 @@ dist/
 OUTPUT/
 internal/
 
+# Local secrets
+.env
+.env.*
+
 # Agent state & memory, editor/OS cruft
 .claude/
 .DS_Store

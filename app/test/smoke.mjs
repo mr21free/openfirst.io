@@ -131,14 +131,14 @@ try {
   ok('encrypted package prompts for password', true);
 
   // Wrong password is rejected
-  await page.click('.pw', { clickCount: 3 });
+  await page.click('.pw', { count: 3 });
   await page.type('.pw', 'definitely-wrong');
   await clickByText('Unlock');
   await page.waitForFunction(() => /didn.t work/i.test(document.body.innerText), { timeout: 10000 });
   ok('wrong password rejected', true);
 
   // Correct password unlocks and loads the reader (lands on the "who are you?" gate)
-  await page.click('.pw', { clickCount: 3 });
+  await page.click('.pw', { count: 3 });
   await page.type('.pw', 'open-sesame-2026');
   await clickByText('Unlock');
   await page.waitForFunction(

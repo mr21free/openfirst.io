@@ -66,7 +66,7 @@ try {
   ok('clicking a guide result opens the guide', true);
 
   // --- Arrow-down + Enter picks an entity result (opens its drawer) ---
-  await page.click('.gs-input', { clickCount: 3 });
+  await page.click('.gs-input', { count: 3 });
   await page.type('.gs-input', 'High trezor');
   await page.waitForFunction(() => document.querySelectorAll('.gs-pop .gs-row').length >= 1, { timeout: 5000 });
   await page.keyboard.press('ArrowDown');

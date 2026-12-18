@@ -24,7 +24,7 @@ const click = (t) => page.evaluate((t) => { const b = [...document.querySelector
 const pause = (ms = 300) => new Promise((r) => setTimeout(r, ms));
 const guideTitle = () => page.evaluate(() => document.querySelector('nav .navrow input')?.value);
 const groupName = () => page.evaluate(() => document.querySelector('nav .navgroup-input')?.value);
-async function setInput(sel, val) { const h = await page.$(sel); await h.click({ clickCount: 3 }); await page.keyboard.press('Backspace'); await page.keyboard.type(val); await pause(150); }
+async function setInput(sel, val) { const h = await page.$(sel); await h.click({ count: 3 }); await page.keyboard.press('Backspace'); await page.keyboard.type(val); await pause(150); }
 
 try {
   await page.goto(FILE, { waitUntil: 'load' });

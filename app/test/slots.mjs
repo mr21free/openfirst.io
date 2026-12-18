@@ -85,7 +85,7 @@ async function downloadAndRead(page) {
 async function addSlot(page, { label, hint, pass }) {
   await page.evaluate(() => [...document.querySelectorAll('.protect button')].find((b) => b.textContent.trim() === '+ Add a passphrase')?.click());
   await page.waitForSelector('.protect .slot-label-input', { timeout: 4000 });
-  await page.click('.protect .slot-label-input', { clickCount: 3 });
+  await page.click('.protect .slot-label-input', { count: 3 });
   await page.type('.protect .slot-label-input', label);
   if (hint) await page.type('.protect .slot-hint-input', hint);
   await page.type('.protect .pw-field .inp', pass);
@@ -122,7 +122,7 @@ try {
   await page.waitForFunction(() => document.querySelector('main .vh')?.textContent.trim() === 'People', { timeout: 6000 });
   await page.evaluate(() => [...document.querySelectorAll('main .section-head button')].find((b) => b.textContent.trim() === '+ New')?.click());
   await page.waitForFunction(() => !!document.querySelector('[role="dialog"] .frm input'), { timeout: 6000 });
-  await page.click('[role="dialog"] .frm input', { clickCount: 3 });
+  await page.click('[role="dialog"] .frm input', { count: 3 });
   await page.type('[role="dialog"] .frm input', MARK);
   await page.keyboard.press('Escape');
   await page.waitForFunction((m) => document.body.innerText.includes(m), { timeout: 6000 }, MARK);
@@ -196,7 +196,7 @@ try {
   await pause(700);
   ok('wrong passphrase is rejected', await page.evaluate(() => !!document.querySelector('.error-callout') && !!document.querySelector('input.pw')));
 
-  await page.click('input.pw', { clickCount: 3 });
+  await page.click('input.pw', { count: 3 });
   await page.type('input.pw', SLOTS[0].pass);
   await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => /unlock/i.test(b.textContent))?.click());
   await page.waitForFunction(() => !!document.querySelector('nav .navlink-section'), { timeout: 8000 });

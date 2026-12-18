@@ -39,7 +39,7 @@ try {
   await page.waitForFunction(() => !!document.querySelector('[role="dialog"] .frm input'), { timeout: 6000 });
   ok('add person opens the edit form', true);
 
-  await page.click('[role="dialog"] .frm input', { clickCount: 3 });
+  await page.click('[role="dialog"] .frm input', { count: 3 });
   await page.type('[role="dialog"] .frm input', 'ZZ Test Person');
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => document.body.innerText.includes('ZZ Test Person'), { timeout: 6000 });
@@ -59,7 +59,7 @@ try {
   const afterDel = await page.$$eval('main .ulist-row', (r) => r.length);
   ok('delete person removes the row', afterDel === before);
 
-  const setFirstInput = async (val) => { await page.click('[role="dialog"] .frm input', { clickCount: 3 }); await page.type('[role="dialog"] .frm input', val); };
+  const setFirstInput = async (val) => { await page.click('[role="dialog"] .frm input', { count: 3 }); await page.type('[role="dialog"] .frm input', val); };
 
   // --- Items: add + edit + relationship picker ---
   await page.evaluate(() => [...document.querySelectorAll('nav .navlink-section')].find((b) => b.textContent.includes('Items'))?.click());

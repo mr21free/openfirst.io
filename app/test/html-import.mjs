@@ -28,7 +28,7 @@ const addPerson = async (page, name) => {
   await page.waitForFunction(() => document.querySelector('main .vh')?.textContent.trim() === 'People', { timeout: 6000 });
   await page.evaluate(() => [...document.querySelectorAll('main .section-head button')].find((b) => b.textContent.trim() === '+ New')?.click());
   await page.waitForFunction(() => !!document.querySelector('[role="dialog"] .frm input'), { timeout: 6000 });
-  await page.click('[role="dialog"] .frm input', { clickCount: 3 });
+  await page.click('[role="dialog"] .frm input', { count: 3 });
   await page.type('[role="dialog"] .frm input', name);
   await page.keyboard.press('Escape');
   await page.waitForFunction((n) => document.body.innerText.includes(n), { timeout: 6000 }, name);
